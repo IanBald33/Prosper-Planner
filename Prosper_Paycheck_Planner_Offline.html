@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="theme-color" content="#34503F">
+  <title>Prosper Paycheck Planner | Season to Flourish</title>
+  <style>
+:root {
+  color-scheme: light;
+  --forest: #34503f;
+  --forest-dark: #263c30;
+  --cream: #f7f3e9;
+  --paper: #fffdf8;
+  --gold: #b59450;
+  --gold-light: #ece1c8;
+  --ink: #24352b;
+  --muted: #566456;
+  --line: #d7d8cb;
+  --danger: #902d2d;
+  --danger-bg: #fff0ee;
+  --focus: #926516;
+  font: 100%/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--cream); font-size: 1rem; }
+button, input, select { font: inherit; color: inherit; }
+input, select, button { min-height: 48px; }
+button { cursor: pointer; }
+a { color: var(--forest); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.sr-only, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.skip-link:focus { position: absolute; top: 10px; left: 10px; z-index: 5; padding: 12px; background: white; }
+.site-header { background: var(--forest); color: #fffdf6; border-bottom: 4px solid var(--gold); }
+.header-inner { max-width: 1160px; margin: auto; padding: 20px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 24px; }
+.brand { font-weight: 750; letter-spacing: .16em; font-size: .91rem; }
+.brand span { color: #e6c982; font-weight: 550; }
+.header-tagline { font-family: Georgia, serif; font-style: italic; font-size: .98rem; color: #f4ead2; margin: 0; }
+.container { max-width: 1160px; margin: auto; padding: 34px 32px 40px; }
+.intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin: 0 0 30px; }
+.eyebrow { margin: 0 0 10px; font-size: .79rem; font-weight: 750; letter-spacing: .13em; color: var(--forest); }
+h1, h2, p { margin-top: 0; }
+h1 { margin-bottom: 8px; color: var(--forest-dark); font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4vw, 3.13rem); line-height: 1.15; font-weight: 500; letter-spacing: -.025em; }
+h1 span { font-weight: 400; }
+h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 1.42rem; color: var(--forest-dark); line-height: 1.25; margin-bottom: 7px; }
+.lead { margin-bottom: 0; color: var(--muted); font-size: 1.06rem; }
+.privacy-chip { background: #e5eadf; border: 1px solid #bccdbd; color: #294734; border-radius: 12px; padding: 12px 17px; font-size: .96rem; line-height: 1.45; flex: 0 0 auto; }
+.privacy-dot { display: inline-block; width: .62em; height: .62em; border-radius: 50%; background: #34503f; margin-right: 6px; }
+.small { font-size: .84rem; }
+.planner-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.input-column, .summary-column { display: grid; min-width: 0; gap: 20px; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 24px; box-shadow: 0 3px 10px #25332b09; min-width: 0; }
+.section-note, .help { color: var(--muted); }
+.section-note { font-size: .96rem; margin: 0 0 18px; line-height: 1.5; }
+.help { font-size: .88rem; line-height: 1.45; margin: 6px 0 0; }
+.field label, .alloc-row label { display: block; font-weight: 650; font-size: 1rem; margin-bottom: 7px; }
+.optional { font-weight: 400; font-size: .85rem; }
+input[type=text], select { width: 100%; min-width: 0; border: 1px solid #929e90; border-radius: 9px; background: white; padding: 10px 12px; font-size: 1.03rem; }
+input::placeholder { color: #687568; opacity: 1; }
+.money-input { display: flex; align-items: center; border: 1px solid #929e90; border-radius: 9px; background: white; overflow: visible; min-width: 0; }
+.money-input span { padding-left: 13px; color: var(--muted); font-weight: 600; }
+.money-input input { border: 0; border-radius: 8px; padding-left: 8px; text-align: right; font-variant-numeric: tabular-nums; }
+.money-input:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
+.money-input input:focus-visible { outline: none; }
+.money-input:has([aria-invalid=true]), input[aria-invalid=true] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+.field-error { margin: 6px 0 0; font-size: .85rem; color: var(--danger); font-weight: 550; overflow-wrap: anywhere; }
+.fields-two { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-top: 20px; }
+.allocation-list { display: grid; }
+.alloc-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(124px, 36%); gap: 12px; align-items: center; padding: 16px 0; border-top: 1px solid var(--line); }
+.alloc-row:first-child { border-top: 0; padding-top: 0; }
+.alloc-row:last-child { padding-bottom: 0; }
+.alloc-row label { margin-bottom: 2px; }
+.alloc-row .help { margin-top: 0; }
+.snapshot-list, .annual-list { margin: 18px 0; }
+.snapshot-list > div, .annual-list > div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+dt { font-weight: 560; }
+dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.remaining-card { background: var(--forest); color: white; padding: 18px 20px; border-radius: 13px; }
+.remaining-card p { margin: 0; }
+.remaining-card output { display: block; font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 750; letter-spacing: -.025em; line-height: 1.17; margin: 7px 0 14px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.remaining-card[data-state=shortfall] { background: var(--danger); color: white; }
+.remaining-card[data-state=invalid] { background: #555e56; }
+.progress-track { height: 9px; background: #ffffff40; border-radius: 10px; overflow: hidden; }
+#progress-fill { height: 100%; background: #e9ca83; width: 0; border-radius: inherit; }
+.meter-label { font-size: .84rem; margin-top: 8px !important; }
+.status-message { margin: 15px 0 0; padding: 12px 14px; border-radius: 8px; border-left: 4px solid var(--gold); background: #f4ead6; }
+.status-message[data-state=shortfall], .status-message[data-state=invalid] { background: var(--danger-bg); color: var(--danger); border-left-color: var(--danger); }
+.basis { font-size: .9rem; color: var(--forest-dark); font-weight: 650; background: #e9eee5; padding: 10px 12px; border-radius: 8px; margin: 0; }
+.annual-list { margin: 10px 0 14px; }
+.annual-list dt span { display: block; font-size: .82rem; font-weight: 400; color: var(--muted); }
+.annual-list dd { color: var(--forest-dark); }
+#annual-remaining.negative { color: var(--danger); }
+.weekly-panel, .privacy-panel { margin-top: 20px; }
+.section-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0 14px; }
+.check-progress { font-size: .91rem; color: var(--forest-dark); font-weight: 650; background: #e9eee5; padding: 7px 11px; border-radius: 8px; margin: 0 0 12px; }
+.checklist { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px 24px; }
+.check-row { display: flex; align-items: flex-start; gap: 11px; padding: 10px 0; min-height: 48px; cursor: pointer; }
+.check-row input[type=checkbox] { flex: 0 0 auto; width: 23px; height: 23px; min-height: 0; margin: 2px 0 0; accent-color: var(--forest); }
+.save-option { font-weight: 600; }
+.actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 14px; }
+.storage-status { font-size: .9rem; color: var(--muted); margin: 0; }
+.button { border: 1px solid var(--forest); border-radius: 9px; padding: 10px 17px; font-weight: 650; }
+.button.primary { background: var(--forest); color: white; }
+.button.primary:hover { background: var(--forest-dark); }
+.button.secondary { background: transparent; color: var(--forest-dark); }
+.button.secondary:hover, .button.subtle:hover { background: #e9eee5; }
+.button.subtle { background: transparent; color: var(--forest-dark); border-color: transparent; margin-top: 7px; padding-left: 0; text-decoration: underline; text-underline-offset: 3px; }
+.toolbar { display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; margin: 20px 0 28px; }
+.terms { border-top: 1px solid #bfc5b9; padding-top: 20px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; color: var(--muted); font-size: .85rem; }
+.terms h2 { font: 650 1rem/1.4 system-ui, sans-serif; margin: 0 0 5px; }
+.terms p { margin-bottom: 15px; }
+.notice { background: #fff0ee; padding: 15px; color: var(--danger); }
+@media (max-width: 860px) {
+  .planner-grid { grid-template-columns: 1fr; }
+  .intro { align-items: flex-start; flex-direction: column; gap: 15px; }
+  .privacy-chip { flex-basis: auto; }
+}
+@media (max-width: 520px) {
+  .header-inner { padding: 16px 18px; }
+  .header-tagline { font-size: .85rem; }
+  .container { padding: 22px 14px 28px; }
+  .panel { padding: 19px 16px; border-radius: 13px; }
+  .planner-grid, .input-column, .summary-column { gap: 14px; }
+  .fields-two, .checklist, .terms { grid-template-columns: 1fr; gap: 12px; }
+  .alloc-row { grid-template-columns: 1fr; gap: 8px; }
+  .alloc-row .amount-field { max-width: none; }
+  .toolbar { display: grid; grid-template-columns: 1fr; }
+  .actions { align-items: flex-start; flex-direction: column; }
+  .remaining-card { padding: 16px; }
+  .summary-panel dd, .annual-panel dd { max-width: 52%; }
+}
+@media print {
+  @page { margin: 0.5in; }
+  :root { font-size: 10.5pt; color-scheme: light; }
+  body { background: white; color: #111; }
+  .site-header { background: white; color: #111; border-bottom: 1px solid #444; }
+  .header-inner { padding: 0 0 8pt; }
+  .brand span, .header-tagline { color: #333; }
+  .container { max-width: none; padding: 12pt 0 0; }
+  .intro { display: block; margin: 0 0 12pt; }
+  h1 { font-size: 24pt; }
+  h2 { font-size: 15pt; }
+  .planner-grid { grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 10pt; }
+  .input-column, .summary-column { gap: 8pt; }
+  .panel { box-shadow: none; background: white; padding: 10pt; border-color: #aaa; border-radius: 4pt; break-inside: avoid; }
+  .fields-two { grid-template-columns: 1fr; gap: 5pt; margin-top: 8pt; }
+  .alloc-row { grid-template-columns: minmax(0,1fr) minmax(75px,38%); padding: 5pt 0; gap: 8pt; }
+  .money-input, input[type=text], select { min-height: 0; min-width: 0; padding: 3pt; border-color: #aaa; }
+  .money-input input { padding: 2pt; font-size: 9pt; }
+  .money-input span { padding-left: 2pt; }
+  .remaining-card, .remaining-card[data-state] { color: #111; background: white; border: 2px solid #555; padding: 8pt; }
+  .remaining-card output { font-size: 20pt; }
+  .remaining-card[data-state=shortfall] output, #annual-remaining.negative { color: #902d2d; }
+  .progress-track, .meter-label, .privacy-panel, .privacy-chip, .toolbar, button, .skip-link { display: none !important; }
+  .status-message, .basis, .check-progress { background: white !important; padding: 5pt; }
+  .snapshot-list > div, .annual-list > div { padding: 5pt 0; }
+  .weekly-panel { margin-top: 8pt; }
+  .checklist { grid-template-columns: 1fr 1fr; gap: 0 12pt; }
+  .check-row { padding: 2pt 0; min-height: 0; }
+  .terms { grid-template-columns: 1fr 1fr; margin-top: 10pt; padding-top: 7pt; gap: 12pt; font-size: 8pt; break-inside: avoid; }
+  .terms h2 { font-size: 9pt; }
+  .terms p { margin-bottom: 5pt; }
+  .section-note { margin-bottom: 7pt; }
+}
+.print-value { display: none; }
+@media print {
+  input[type=text], select, .money-input { display: none !important; }
+  .print-value { display: block; color: #111; border-bottom: 1px solid #bbb; padding: 3pt 0; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .amount-field .print-value { text-align: right; }
+}
+
+</style>
+  <script>
+/* Prosper Paycheck Planner — no external dependencies or network calls. */
+(function () {
+  "use strict";
+  const TYPICAL_COUNTS = Object.freeze({ weekly: 52, biweekly: 26, semimonthly: 24, monthly: 12 });
+  const ALLOCATIONS = Object.freeze(["essentials", "minimum-debt", "extra-debt", "emergency", "sinking", "other-goals"]);
+  const MONEY_FIELDS = Object.freeze(["paycheck", ...ALLOCATIONS]);
+  const MAX_CENTS = 99999999999; // $999,999,999.99; all sums and projections remain safe integers.
+  const STORAGE_KEY = "season-to-flourish.prosper-paycheck-planner.v1";
+  const MONEY_ERROR = "Enter a nonnegative amount up to 999999999.99, with at most two decimal places.";
+  const COUNT_ERROR = "Enter a whole number from 1 to 366, or leave blank.";
+  const wholeFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+
+  // Parse the decimal string directly into integer cents. Never do currency math in floats.
+  function parseMoney(raw) {
+    const value = String(raw).trim();
+    if (!value) return { valid: true, cents: 0, blank: true };
+    if (!/^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(value)) return { valid: false, error: MONEY_ERROR };
+    const [whole = "", fraction = ""] = value.split(".");
+    const normalized = whole.replace(/^0+/, "") || "0";
+    if (normalized.length > 9) return { valid: false, error: MONEY_ERROR };
+    const cents = Number(normalized) * 100 + Number(fraction.padEnd(2, "0") || "0");
+    if (!Number.isSafeInteger(cents) || cents > MAX_CENTS) return { valid: false, error: MONEY_ERROR };
+    return { valid: true, cents, blank: false };
+  }
+  function parseCount(raw, frequency) {
+    const value = String(raw).trim();
+    const typical = TYPICAL_COUNTS[frequency];
+    if (!typical) return { valid: false, error: "Select a valid pay frequency." };
+    if (!value) return { valid: true, count: typical, overridden: false };
+    if (!/^\d+$/.test(value) || Number(value) < 1 || Number(value) > 366) return { valid: false, error: COUNT_ERROR };
+    return { valid: true, count: Number(value), overridden: true };
+  }
+  function formatMoney(cents) {
+    if (!Number.isSafeInteger(cents)) return "—";
+    const magnitude = Math.abs(cents);
+    return (cents < 0 ? "-$" : "$") + wholeFormat.format(Math.floor(magnitude / 100)) + "." + String(magnitude % 100).padStart(2, "0");
+  }
+  function calculate(raw, frequency, override) {
+    const amounts = Object.fromEntries(MONEY_FIELDS.map(id => [id, parseMoney(raw[id] ?? "")]));
+    const count = parseCount(override, frequency);
+    const valid = MONEY_FIELDS.every(id => amounts[id].valid);
+    if (!valid) return { valid, amounts, count };
+    const income = amounts.paycheck.cents;
+    const allocated = ALLOCATIONS.reduce((sum, id) => sum + amounts[id].cents, 0);
+    const remaining = income - allocated;
+    const savings = amounts.emergency.cents + amounts.sinking.cents;
+    const debt = amounts["minimum-debt"].cents + amounts["extra-debt"].cents;
+    const state = remaining < 0 ? "shortfall" : remaining > 0 ? "surplus" : amounts.paycheck.blank && allocated === 0 ? "blank" : "zero";
+    return {
+      valid, amounts, count, income, allocated, remaining, savings, debt, state,
+      annual: count.valid ? {
+        income: income * count.count,
+        savings: savings * count.count,
+        debt: debt * count.count,
+        remaining: remaining * count.count
+      } : null
+    };
+  }
+  const core = Object.freeze({ parseMoney, parseCount, calculate, formatMoney, TYPICAL_COUNTS, MONEY_FIELDS, ALLOCATIONS });
+  if (typeof module === "object" && module.exports) module.exports = core;
+  if (typeof document === "undefined") return;
+  window.ProsperPlannerCore = core;
+
+  function init() {
+    const byId = id => document.getElementById(id);
+    const fields = Object.fromEntries(MONEY_FIELDS.map(id => [id, byId(id)]));
+    const frequency = byId("frequency");
+    const override = byId("yearly-count");
+    const checks = Array.from({ length: 5 }, (_, i) => byId("check-" + (i + 1)));
+    const optedIn = byId("save-opt-in");
+    const storageStatus = byId("storage-status");
+    const setText = (id, value) => { byId(id).textContent = value; };
+    let lastAnnouncement = "";
+    let announceTimer;
+    const money = cents => formatMoney(cents);
+
+    // Use printed text, not input chrome, so long amounts remain readable.
+    const mirrors = new Map();
+    [...Object.values(fields), frequency, override].forEach(field => {
+      const mirror = document.createElement("span");
+      mirror.className = "print-value";
+      mirror.setAttribute("aria-hidden", "true");
+      const anchor = field.parentElement.classList.contains("money-input") ? field.parentElement : field;
+      anchor.after(mirror);
+      mirrors.set(field, mirror);
+    });
+    function showFieldError(field, error) {
+      const message = byId(field.id + "-error");
+      field.setAttribute("aria-invalid", error ? "true" : "false");
+      message.textContent = error || "";
+      message.hidden = !error;
+    }
+    function readInputs() {
+      return Object.fromEntries(MONEY_FIELDS.map(id => [id, fields[id].value]));
+    }
+    function clearInputs() {
+      MONEY_FIELDS.forEach(id => { fields[id].value = ""; });
+      frequency.value = "biweekly";
+      override.value = "";
+      checks.forEach(check => { check.checked = false; });
+      optedIn.checked = false;
+    }
+    function announce(message) {
+      clearTimeout(announceTimer);
+      if (message === lastAnnouncement) return;
+      announceTimer = setTimeout(() => {
+        if (message !== lastAnnouncement) {
+          setText("live-summary", message);
+          lastAnnouncement = message;
+        }
+      }, 450);
+    }
+    function updateChecklist() {
+      setText("checklist-progress", checks.filter(c => c.checked).length + " of 5 complete");
+    }
+    function render() {
+      const result = calculate(readInputs(), frequency.value, override.value);
+      const typical = TYPICAL_COUNTS[frequency.value];
+      override.placeholder = String(typical);
+      setText("count-help", "Blank uses the typical " + typical + " paychecks. Enter your actual count to override; it stays until cleared.");
+      MONEY_FIELDS.forEach(id => {
+        const parsed = result.amounts[id];
+        showFieldError(fields[id], parsed.valid ? "" : parsed.error);
+        mirrors.get(fields[id]).textContent = parsed.valid ? money(parsed.cents) : "Invalid amount";
+      });
+      showFieldError(override, result.count.valid ? "" : result.count.error);
+      mirrors.get(frequency).textContent = frequency.selectedOptions[0].textContent;
+      mirrors.get(override).textContent = result.count.valid ? result.count.count + (result.count.overridden ? " (override)" : " (typical)") : "Invalid count";
+
+      const card = byId("remaining-card");
+      const status = byId("summary-message");
+      const valid = result.valid;
+      const state = valid ? result.state : "invalid";
+      card.dataset.state = state;
+      status.dataset.state = state;
+      setText("income-display", result.amounts.paycheck.valid ? money(result.amounts.paycheck.cents) : "—");
+      setText("allocated-display", valid ? money(result.allocated) : "—");
+      setText("remaining-display", valid ? money(result.remaining) : "—");
+      let message;
+      if (!valid) {
+        message = "Check the highlighted amounts. Totals will update when all paycheck amounts are valid.";
+      } else if (state === "shortfall") {
+        message = "Shortfall: you've allocated " + money(-result.remaining) + " more than this paycheck. Review your allocations before committing to payments or transfers.";
+      } else if (state === "surplus") {
+        message = "Surplus: you have " + money(result.remaining) + " left to assign or keep as a buffer.";
+      } else if (state === "zero") {
+        message = "Fully assigned: your allocations equal your take-home pay. There is no unassigned money in this plan.";
+      } else {
+        message = "Enter your take-home pay to start planning.";
+      }
+      status.textContent = message;
+      const pct = valid && result.income > 0 ? Math.min(100, Math.round(result.allocated / result.income * 100)) : valid && result.allocated > 0 ? 100 : 0;
+      byId("progress-fill").style.width = pct + "%";
+      setText("allocation-meter", !valid ? "Waiting for valid amounts" : result.income === 0 ? (result.allocated ? "Allocations exceed zero pay" : "No positive paycheck entered") : result.allocated > result.income ? "Overallocated" : pct + "% of paycheck allocated");
+      setText("projection-basis", result.count.valid
+        ? "Based on " + result.count.count + " paychecks per year (" + (result.count.overridden ? "your override" : "typical") + ")."
+        : "Enter a valid yearly paycheck count to see estimates.");
+      ["income", "savings", "debt", "remaining"].forEach(key => setText("annual-" + key, valid && result.annual ? money(result.annual[key]) : "—"));
+      byId("annual-remaining").classList.toggle("negative", Boolean(valid && result.annual && result.annual.remaining < 0));
+      updateChecklist();
+      announce((valid ? "Total allocated " + money(result.allocated) + ". Remaining pay " + money(result.remaining) + ". " : "") + message + (result.count.valid ? "" : " Annual estimates unavailable until paycheck count is valid."));
+      return result;
+    }
+
+    function loadSaved() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (!data || data.version !== 1 || data.optedIn !== true || !data.amounts || !Array.isArray(data.checks) ||
+            !Object.hasOwn(TYPICAL_COUNTS, data.frequency) || typeof data.override !== "string" ||
+            !MONEY_FIELDS.every(id => typeof data.amounts[id] === "string")) throw new Error("Invalid saved data");
+        const result = calculate(data.amounts, data.frequency, data.override);
+        if (!result.valid || !result.count.valid) throw new Error("Invalid saved amounts");
+        MONEY_FIELDS.forEach(id => { fields[id].value = data.amounts[id]; });
+        frequency.value = data.frequency;
+        override.value = data.override;
+        checks.forEach((check, i) => { check.checked = data.checks[i] === true; });
+        optedIn.checked = true;
+        storageStatus.textContent = "Your locally saved plan was restored.";
+      } catch {
+        storageStatus.textContent = "A saved plan could not be restored. Local saving is off. Use Delete saved data to remove any stored copy.";
+      }
+    }
+    function persist(result) {
+      if (!optedIn.checked) return;
+      if (!result.valid || !result.count.valid) {
+        storageStatus.textContent = "Fix invalid entries to save changes. Any previous valid saved plan remains.";
+        return;
+      }
+      try {
+        // Store only validated, canonical amounts and settings, never arbitrary input text.
+        const amounts = Object.fromEntries(MONEY_FIELDS.map(id => [id, result.amounts[id].blank ? "" : String(Math.floor(result.amounts[id].cents / 100)) + "." + String(result.amounts[id].cents % 100).padStart(2, "0")]));
+        const overrideValue = result.count.overridden ? String(result.count.count) : "";
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          version: 1, optedIn: true, amounts, frequency: frequency.value,
+          override: overrideValue, checks: checks.map(check => check.checked)
+        }));
+        storageStatus.textContent = "Plan saved on this device. Changes are saved automatically while enabled.";
+      } catch {
+        optedIn.checked = false;
+        storageStatus.textContent = "Local saving is unavailable. Changes are not saved; a previous stored copy may remain. Use Delete saved data.";
+      }
+    }
+    function removeSaved(message) {
+      optedIn.checked = false;
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        storageStatus.textContent = message;
+      } catch {
+        storageStatus.textContent = "Could not confirm deletion. Use your browser's site-data or privacy settings to remove any stored copy.";
+      }
+    }
+    function changed() { persist(render()); }
+
+    // Prevent browser form restoration from being treated as consent; restore app data only after opt-in.
+    clearInputs();
+    loadSaved();
+    render();
+    MONEY_FIELDS.forEach(id => fields[id].addEventListener("input", changed));
+    override.addEventListener("input", changed);
+    frequency.addEventListener("change", changed);
+    checks.forEach(check => check.addEventListener("change", changed));
+    optedIn.addEventListener("change", () => {
+      if (optedIn.checked) persist(render());
+      else removeSaved("Local saving is off. Stored plan deleted; current entries remain on screen.");
+    });
+    byId("delete-saved").addEventListener("click", () => {
+      removeSaved("Saved data deleted. Current entries remain on screen; use Reset to clear them.");
+    });
+    byId("reset-checklist").addEventListener("click", () => {
+      if (!window.confirm("Clear all weekly money-date checkmarks for a new week?")) return;
+      checks.forEach(check => { check.checked = false; });
+      changed();
+    });
+    byId("reset").addEventListener("click", () => {
+      if (!window.confirm("Reset all paycheck amounts, frequency, annual override and checkmarks, and delete saved data?")) return;
+      clearInputs();
+      removeSaved("Planner reset. Local saving is off and stored data was deleted.");
+      render();
+      fields.paycheck.focus();
+    });
+    byId("print").addEventListener("click", () => { render(); window.print(); });
+    window.addEventListener("beforeprint", render);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to planner</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">SEASON <span>TO</span> FLOURISH</div>
+      <p class="header-tagline">Every season holds new possibilities.</p>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="container">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">YOUR FINANCIAL RESET</p>
+        <h1 id="page-title">Prosper <span>Paycheck Planner</span></h1>
+        <p class="lead">Give your next paycheck a purpose, one step at a time.</p>
+      </div>
+      <div class="privacy-chip"><span class="privacy-dot" aria-hidden="true"></span> Private by design<br><span class="small">Your amounts stay on this device.</span></div>
+    </section>
+    <noscript><p class="notice">Please enable JavaScript in your browser to use the calculator. No internet connection is required.</p></noscript>
+    <div class="planner-grid">
+      <div class="input-column">
+        <section class="panel" aria-labelledby="pay-heading">
+          <h2 id="pay-heading">Your paycheck</h2>
+          <p class="section-note">Use the amount you actually receive after taxes and deductions.</p>
+          <div class="field">
+            <label for="paycheck">Take-home pay per paycheck (USD)</label>
+            <div class="money-input"><span aria-hidden="true">$</span><input id="paycheck" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="money-help paycheck-error"></div>
+            <p id="paycheck-error" class="field-error" hidden></p>
+          </div>
+          <p id="money-help" class="help">Enter dollars and cents, without a dollar sign or commas. Blank amounts count as zero.</p>
+          <div class="fields-two">
+            <div class="field">
+              <label for="frequency">Pay frequency</label>
+              <select id="frequency">
+                <option value="weekly">Weekly</option>
+                <option value="biweekly" selected>Every two weeks</option>
+                <option value="semimonthly">Twice a month</option>
+                <option value="monthly">Monthly</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="yearly-count">Paychecks per year <span class="optional">(optional)</span></label>
+              <input id="yearly-count" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="26" aria-describedby="count-help yearly-count-error">
+              <p id="yearly-count-error" class="field-error" hidden></p>
+              <p id="count-help" class="help">Blank uses the typical 26 paychecks. Enter your actual count to override; it stays until cleared.</p>
+            </div>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="alloc-heading">
+          <h2 id="alloc-heading">Give every dollar a purpose</h2>
+          <p class="section-note">Enter what you plan to set aside from this one paycheck, not from the entire month.</p>
+          <div class="allocation-list">
+            <div class="alloc-row">
+              <div><label for="essentials">Essential living expenses</label><p id="essentials-hint" class="help">Housing, bills, groceries, transportation and other needs</p></div>
+              <div class="amount-field"><div class="money-input"><span aria-hidden="true">$</span><input id="essentials" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="essentials-hint essentials-error"></div><p id="essentials-error" class="field-error" hidden></p></div>
+            </div>
+            <div class="alloc-row">
+              <div><label for="minimum-debt">Minimum debt payments</label><p id="minimum-debt-hint" class="help">Required payments due before the next paycheck</p></div>
+              <div class="amount-field"><div class="money-input"><span aria-hidden="true">$</span><input id="minimum-debt" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="minimum-debt-hint minimum-debt-error"></div><p id="minimum-debt-error" class="field-error" hidden></p></div>
+            </div>
+            <div class="alloc-row">
+              <div><label for="extra-debt">Extra debt payments</label><p id="extra-debt-hint" class="help">Any planned payments above your minimums</p></div>
+              <div class="amount-field"><div class="money-input"><span aria-hidden="true">$</span><input id="extra-debt" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="extra-debt-hint extra-debt-error"></div><p id="extra-debt-error" class="field-error" hidden></p></div>
+            </div>
+            <div class="alloc-row">
+              <div><label for="emergency">Emergency savings</label><p id="emergency-hint" class="help">Money set aside for unexpected expenses</p></div>
+              <div class="amount-field"><div class="money-input"><span aria-hidden="true">$</span><input id="emergency" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="emergency-hint emergency-error"></div><p id="emergency-error" class="field-error" hidden></p></div>
+            </div>
+            <div class="alloc-row">
+              <div><label for="sinking">Sinking funds</label><p id="sinking-hint" class="help">Set aside for planned future expenses</p></div>
+              <div class="amount-field"><div class="money-input"><span aria-hidden="true">$</span><input id="sinking" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="sinking-hint sinking-error"></div><p id="sinking-error" class="field-error" hidden></p></div>
+            </div>
+            <div class="alloc-row">
+              <div><label for="other-goals">Other goals</label><p id="other-goals-hint" class="help">Other priorities, giving, investing or personal goals</p></div>
+              <div class="amount-field"><div class="money-input"><span aria-hidden="true">$</span><input id="other-goals" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="other-goals-hint other-goals-error"></div><p id="other-goals-error" class="field-error" hidden></p></div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="summary-column">
+        <section id="summary" class="panel summary-panel" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Paycheck snapshot</h2>
+          <dl class="snapshot-list">
+            <div><dt>Take-home pay</dt><dd id="income-display">$0.00</dd></div>
+            <div><dt>Total allocated</dt><dd id="allocated-display">$0.00</dd></div>
+          </dl>
+          <div id="remaining-card" class="remaining-card" data-state="blank">
+            <p>Remaining pay</p>
+            <output id="remaining-display" aria-label="Remaining pay" aria-live="off">$0.00</output>
+            <div class="progress-track" aria-hidden="true"><div id="progress-fill"></div></div>
+            <p id="allocation-meter" class="meter-label">No paycheck entered</p>
+          </div>
+          <p id="summary-message" class="status-message">Enter your take-home pay to start planning.</p>
+          <p id="live-summary" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+        </section>
+        <section class="panel annual-panel" aria-labelledby="annual-heading">
+          <h2 id="annual-heading">Your year at a glance</h2>
+          <p class="section-note">Estimates if this same paycheck and allocation repeat.</p>
+          <p id="projection-basis" class="basis">Based on 26 paychecks per year (typical).</p>
+          <dl class="annual-list">
+            <div><dt>Take-home income</dt><dd id="annual-income">$0.00</dd></div>
+            <div><dt>Savings <span>(emergency + sinking)</span></dt><dd id="annual-savings">$0.00</dd></div>
+            <div><dt>Debt payments <span>(minimum + extra)</span></dt><dd id="annual-debt">$0.00</dd></div>
+            <div><dt>Unassigned money</dt><dd id="annual-remaining">$0.00</dd></div>
+          </dl>
+          <p class="help">Other goals are included in total allocated, but not in the savings estimate. These projections are not account balances or investment returns.</p>
+        </section>
+      </div>
+    </div>
+    <section class="panel weekly-panel" aria-labelledby="weekly-heading">
+      <div class="section-header"><div><h2 id="weekly-heading">Your weekly money date</h2><p class="section-note">Take a calm moment to check in. Progress, not perfection.</p></div><p id="checklist-progress" class="check-progress">0 of 5 complete</p></div>
+      <div class="checklist">
+        <label class="check-row"><input type="checkbox" id="check-1"><span>Check account balances.</span></label>
+        <label class="check-row"><input type="checkbox" id="check-2"><span>Compare spending with the plan.</span></label>
+        <label class="check-row"><input type="checkbox" id="check-3"><span>Review bills due in the next two weeks.</span></label>
+        <label class="check-row"><input type="checkbox" id="check-4"><span>Review savings and transfer only if affordable.</span></label>
+        <label class="check-row"><input type="checkbox" id="check-5"><span>Notice one money win, no matter how small.</span></label>
+      </div>
+      <button type="button" id="reset-checklist" class="button subtle">Clear checklist for next week</button>
+    </section>
+    <section class="panel privacy-panel" aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading">Your privacy, your choice</h2>
+      <p class="section-note">By default, nothing is saved when you close or reload the planner. No bank logins, identifying information, trackers or analytics are collected or transmitted.</p>
+      <label class="check-row save-option"><input type="checkbox" id="save-opt-in"><span>Remember my plan on this browser and device (optional)</span></label>
+      <p class="help">Saved plans are stored locally, not encrypted by this planner. Anyone with access to this browser profile may be able to see them. Avoid saving on shared devices. Delete saved data before leaving; printing or saving a PDF creates a separate copy.</p>
+      <div class="actions">
+        <button type="button" id="delete-saved" class="button secondary">Delete saved data</button>
+        <p id="storage-status" role="status" class="storage-status">Local saving is off.</p>
+      </div>
+    </section>
+    <div class="toolbar">
+      <button type="button" id="print" class="button primary">Print / Save as PDF</button>
+      <button type="button" id="reset" class="button secondary">Reset planner</button>
+    </div>
+    <footer class="terms" aria-label="Legal notices">
+      <div>
+        <h2>Educational use</h2>
+        <p>Season to Flourish is not a licensed financial, investment, tax or legal advisory service. This planner is for general education and personal organization only, not individualized financial, investment, tax or legal advice. Consult an appropriately qualified professional about your circumstances.</p>
+      </div>
+      <div>
+        <h2>Personal-use license</h2>
+        <p>Licensed for personal use only. Do not share, redistribute or resell. © Season to Flourish 2027.</p>
+        <h2>All Sales Final - Digital Products</h2>
+        <p>Due to the digital nature of this product and immediate access upon purchase, all sales are final. No refunds, returns or exchanges will be offered, except where required by applicable law.</p>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

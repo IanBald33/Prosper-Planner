@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="theme-color" content="#34503F">
+  <title>Prosper Paycheck Planner | Season to Flourish</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to planner</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">SEASON <span>TO</span> FLOURISH</div>
+      <p class="header-tagline">Every season holds new possibilities.</p>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="container">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">YOUR FINANCIAL RESET</p>
+        <h1 id="page-title">Prosper <span>Paycheck Planner</span></h1>
+        <p class="lead">Give your next paycheck a purpose, one step at a time.</p>
+      </div>
+      <div class="privacy-chip"><span class="privacy-dot" aria-hidden="true"></span> Private by design<br><span class="small">Your amounts stay on this device.</span></div>
+    </section>
+    <noscript><p class="notice">Please enable JavaScript in your browser to use the calculator. No internet connection is required.</p></noscript>
+    <div class="planner-grid">
+      <div class="input-column">
+        <section class="panel" aria-labelledby="pay-heading">
+          <h2 id="pay-heading">Your paycheck</h2>
+          <p class="section-note">Use the amount you actually receive after taxes and deductions.</p>
+          <div class="field">
+            <label for="paycheck">Take-home pay per paycheck (USD)</label>
+            <div class="money-input"><span aria-hidden="true">$</span><input id="paycheck" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="money-help paycheck-error"></div>
+            <p id="paycheck-error" class="field-error" hidden></p>
+          </div>
+          <p id="money-help" class="help">Enter dollars and cents, without a dollar sign or commas. Blank amounts count as zero.</p>
+          <div class="fields-two">
+            <div class="field">
+              <label for="frequency">Pay frequency</label>
+              <select id="frequency">
+                <option value="weekly">Weekly</option>
+                <option value="biweekly" selected>Every two weeks</option>
+                <option value="semimonthly">Twice a month</option>
+                <option value="monthly">Monthly</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="yearly-count">Paychecks per year <span class="optional">(optional)</span></label>
+              <input id="yearly-count" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="26" aria-describedby="count-help yearly-count-error">
+              <p id="yearly-count-error" class="field-error" hidden></p>
+              <p id="count-help" class="help">Blank uses the typical 26 paychecks. Enter your actual count to override; it stays until cleared.</p>
+            </div>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="alloc-heading">
+          <h2 id="alloc-heading">Give every dollar a purpose</h2>
+          <p class="section-note">Enter what you plan to set aside from this one paycheck, not from the entire month.</p>
+          <div class="allocation-list">
+            <div class="alloc-row">
+              <div><label for="essentials">Essential living expenses</label><p id="essentials-hint" class="help">Housing, bills, groceries, transportation and other needs</p></div>
+              <div class="amount-field"><div class="money-input"><span aria-hidden="true">$</span><input id="essentials" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="essentials-hint essentials-error"></div><p id="essentials-error" class="field-error" hidden></p></div>
+            </div>
+            <div class="alloc-row">
+              <div><label for="minimum-debt">Minimum debt payments</label><p id="minimum-debt-hint" class="help">Required payments due before the next paycheck</p></div>
+              <div class="amount-field"><div class="money-input"><span aria-hidden="true">$</span><input id="minimum-debt" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="minimum-debt-hint minimum-debt-error"></div><p id="minimum-debt-error" class="field-error" hidden></p></div>
+            </div>
+            <div class="alloc-row">
+              <div><label for="extra-debt">Extra debt payments</label><p id="extra-debt-hint" class="help">Any planned payments above your minimums</p></div>
+              <div class="amount-field"><div class="money-input"><span aria-hidden="true">$</span><input id="extra-debt" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="extra-debt-hint extra-debt-error"></div><p id="extra-debt-error" class="field-error" hidden></p></div>
+            </div>
+            <div class="alloc-row">
+              <div><label for="emergency">Emergency savings</label><p id="emergency-hint" class="help">Money set aside for unexpected expenses</p></div>
+              <div class="amount-field"><div class="money-input"><span aria-hidden="true">$</span><input id="emergency" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="emergency-hint emergency-error"></div><p id="emergency-error" class="field-error" hidden></p></div>
+            </div>
+            <div class="alloc-row">
+              <div><label for="sinking">Sinking funds</label><p id="sinking-hint" class="help">Set aside for planned future expenses</p></div>
+              <div class="amount-field"><div class="money-input"><span aria-hidden="true">$</span><input id="sinking" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="sinking-hint sinking-error"></div><p id="sinking-error" class="field-error" hidden></p></div>
+            </div>
+            <div class="alloc-row">
+              <div><label for="other-goals">Other goals</label><p id="other-goals-hint" class="help">Other priorities, giving, investing or personal goals</p></div>
+              <div class="amount-field"><div class="money-input"><span aria-hidden="true">$</span><input id="other-goals" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="other-goals-hint other-goals-error"></div><p id="other-goals-error" class="field-error" hidden></p></div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="summary-column">
+        <section id="summary" class="panel summary-panel" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Paycheck snapshot</h2>
+          <dl class="snapshot-list">
+            <div><dt>Take-home pay</dt><dd id="income-display">$0.00</dd></div>
+            <div><dt>Total allocated</dt><dd id="allocated-display">$0.00</dd></div>
+          </dl>
+          <div id="remaining-card" class="remaining-card" data-state="blank">
+            <p>Remaining pay</p>
+            <output id="remaining-display" aria-label="Remaining pay" aria-live="off">$0.00</output>
+            <div class="progress-track" aria-hidden="true"><div id="progress-fill"></div></div>
+            <p id="allocation-meter" class="meter-label">No paycheck entered</p>
+          </div>
+          <p id="summary-message" class="status-message">Enter your take-home pay to start planning.</p>
+          <p id="live-summary" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+        </section>
+        <section class="panel annual-panel" aria-labelledby="annual-heading">
+          <h2 id="annual-heading">Your year at a glance</h2>
+          <p class="section-note">Estimates if this same paycheck and allocation repeat.</p>
+          <p id="projection-basis" class="basis">Based on 26 paychecks per year (typical).</p>
+          <dl class="annual-list">
+            <div><dt>Take-home income</dt><dd id="annual-income">$0.00</dd></div>
+            <div><dt>Savings <span>(emergency + sinking)</span></dt><dd id="annual-savings">$0.00</dd></div>
+            <div><dt>Debt payments <span>(minimum + extra)</span></dt><dd id="annual-debt">$0.00</dd></div>
+            <div><dt>Unassigned money</dt><dd id="annual-remaining">$0.00</dd></div>
+          </dl>
+          <p class="help">Other goals are included in total allocated, but not in the savings estimate. These projections are not account balances or investment returns.</p>
+        </section>
+      </div>
+    </div>
+    <section class="panel weekly-panel" aria-labelledby="weekly-heading">
+      <div class="section-header"><div><h2 id="weekly-heading">Your weekly money date</h2><p class="section-note">Take a calm moment to check in. Progress, not perfection.</p></div><p id="checklist-progress" class="check-progress">0 of 5 complete</p></div>
+      <div class="checklist">
+        <label class="check-row"><input type="checkbox" id="check-1"><span>Check account balances.</span></label>
+        <label class="check-row"><input type="checkbox" id="check-2"><span>Compare spending with the plan.</span></label>
+        <label class="check-row"><input type="checkbox" id="check-3"><span>Review bills due in the next two weeks.</span></label>
+        <label class="check-row"><input type="checkbox" id="check-4"><span>Review savings and transfer only if affordable.</span></label>
+        <label class="check-row"><input type="checkbox" id="check-5"><span>Notice one money win, no matter how small.</span></label>
+      </div>
+      <button type="button" id="reset-checklist" class="button subtle">Clear checklist for next week</button>
+    </section>
+    <section class="panel privacy-panel" aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading">Your privacy, your choice</h2>
+      <p class="section-note">By default, nothing is saved when you close or reload the planner. No bank logins, identifying information, trackers or analytics are collected or transmitted.</p>
+      <label class="check-row save-option"><input type="checkbox" id="save-opt-in"><span>Remember my plan on this browser and device (optional)</span></label>
+      <p class="help">Saved plans are stored locally, not encrypted by this planner. Anyone with access to this browser profile may be able to see them. Avoid saving on shared devices. Delete saved data before leaving; printing or saving a PDF creates a separate copy.</p>
+      <div class="actions">
+        <button type="button" id="delete-saved" class="button secondary">Delete saved data</button>
+        <p id="storage-status" role="status" class="storage-status">Local saving is off.</p>
+      </div>
+    </section>
+    <div class="toolbar">
+      <button type="button" id="print" class="button primary">Print / Save as PDF</button>
+      <button type="button" id="reset" class="button secondary">Reset planner</button>
+    </div>
+    <footer class="terms" aria-label="Legal notices">
+      <div>
+        <h2>Educational use</h2>
+        <p>Season to Flourish is not a licensed financial, investment, tax or legal advisory service. This planner is for general education and personal organization only, not individualized financial, investment, tax or legal advice. Consult an appropriately qualified professional about your circumstances.</p>
+      </div>
+      <div>
+        <h2>Personal-use license</h2>
+        <p>Licensed for personal use only. Do not share, redistribute or resell. © Season to Flourish 2027.</p>
+        <h2>All Sales Final - Digital Products</h2>
+        <p>Due to the digital nature of this product and immediate access upon purchase, all sales are final. No refunds, returns or exchanges will be offered, except where required by applicable law.</p>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
